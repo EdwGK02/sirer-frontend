@@ -1,0 +1,91 @@
+<div class="container py-4" style="max-width:800px">
+
+  <!-- MENSAJE -->
+  <div class="p-4 mb-4 text-center"
+       style="background:#ECFDF5; border-left:4px solid #10B981; border-radius:12px">
+
+    <h3 style="color:#065F46">
+      🎉 ¡RESERVA REGISTRADA EXITOSAMENTE!
+    </h3>
+
+    <p style="color:#047857">
+      Tu reserva fue creada y está pendiente de pago.
+      Preséntate con tu código.
+    </p>
+
+  </div>
+
+  <!-- COMPROBANTE -->
+  <div class="card p-4 mb-4 shadow-sm">
+
+    <h5 class="mb-3">Comprobante de reserva</h5>
+
+    <div *ngIf="reserva">
+
+      <p><strong>N°:</strong> {{ reserva.codigoReserva }}</p>
+      <p><strong>Usuario:</strong> {{ usuario?.nombre }}</p>
+      <p><strong>Escenario:</strong> {{ getNombreEscenario(reserva.idEscenario) }}</p>
+      <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+      <p><strong>Hora:</strong> {{ reserva.horaInicio }} - {{ reserva.horaFin }}</p>
+      <p><strong>Método:</strong> {{ reserva.metodoPago }}</p>
+
+      <span style="background:#FEF3C7; color:#D97706; padding:6px 12px; border-radius:20px">
+        PENDIENTE DE PAGO
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- PASOS -->
+  <div class="card p-4 mb-4">
+
+    <h5>Próximos pasos</h5>
+
+    <ol>
+      <li>Presentarte en la administración</li>
+      <li>Mostrar el código</li>
+    </ol>
+
+    <!-- CÓDIGO DESTACADO -->
+    <div (click)="copiarCodigo()"
+         style="cursor:pointer;
+                background:#EFF6FF;
+                border:1px solid #BFDBFE;
+                padding:16px;
+                border-radius:12px;
+                text-align:center;
+                font-weight:bold;
+                font-size:22px;
+                letter-spacing:2px;
+                color:#1D4ED8;">
+
+      {{ reserva?.codigoReserva }}
+
+    </div>
+
+    <ol start="3">
+      <li>Realizar el pago</li>
+      <li>Recibir confirmación</li>
+    </ol>
+
+  </div>
+
+  <!-- BOTONES -->
+  <div class="d-flex gap-2 flex-wrap">
+
+    <button class="btn btn-outline-secondary">
+      Imprimir
+    </button>
+
+    <a routerLink="/reservas" class="btn btn-primary">
+      Ver mis reservas
+    </a>
+
+    <a routerLink="/home" class="btn btn-light">
+      Ir al inicio
+    </a>
+
+  </div>
+
+</div>

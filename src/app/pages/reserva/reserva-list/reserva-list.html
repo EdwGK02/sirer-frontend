@@ -1,0 +1,66 @@
+<div class="container mt-5">
+
+  <h2>Mis Reservas</h2>
+
+  <div class="mb-3 d-flex gap-2 flex-wrap">
+    <button class="btn btn-outline-primary" (click)="cambiarFiltro('todas')">Todas</button>
+    <button class="btn btn-outline-warning" (click)="cambiarFiltro('pendiente')">Pendientes</button>
+    <button class="btn btn-outline-success" (click)="cambiarFiltro('pagada')">Pagadas</button>
+    <button class="btn btn-outline-danger" (click)="cambiarFiltro('cancelada')">Canceladas</button>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-3" *ngFor="let r of reservasFiltradas">
+
+      <div class="card p-3 shadow">
+
+        <h5>Reserva #{{ r.idReserva }}</h5>
+
+        <p><strong>Escenario:</strong> {{ getNombreEscenario(r.idEscenario) }}</p>
+
+        <p><strong>Fecha:</strong> {{ r.fecha | date:'yyyy-MM-dd' }}</p>
+        <p><strong>Hora:</strong> {{ r.horaInicio }} - {{ r.horaFin }}</p>
+
+        <p>
+          <strong>Estado:</strong>
+          <span [ngClass]="{
+            'text-success': r.estado === 'Pagada',
+            'text-danger': r.estado === 'Cancelada',
+            'text-warning': r.estado === 'Pendiente'
+          }">
+            {{ r.estado }}
+          </span>
+        </p>
+
+        <div class="d-flex gap-2 mt-2 flex-wrap">
+
+          <!-- VER DETALLE (SIEMPRE) -->
+          <button class="btn btn-outline-primary w-100"
+                  (click)="verDetalle(r.idReserva)">
+            Ver detalle
+          </button>
+
+          <!-- PAGAR -->
+          <button *ngIf="r.estado === 'Pendiente'"
+                  class="btn btn-success w-100"
+                  (click)="verDetalle(r.idReserva)">
+            💳 Pagar
+          </button>
+
+          <!-- CANCELAR -->
+          <button *ngIf="r.estado === 'Pendiente'"
+                  class="btn btn-danger w-100"
+                  (click)="eliminar(r.idReserva)">
+            Cancelar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

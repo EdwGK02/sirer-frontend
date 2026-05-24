@@ -1,0 +1,49 @@
+<div class="container mt-4">
+
+  <h2>💳 Gestión de Pagos</h2>
+
+  <!-- 🔍 BUSCADOR -->
+  <div class="d-flex mb-3">
+    <input
+  class="form-control mb-2"
+  [(ngModel)]="buscarCodigo"
+  placeholder="Ej: 6025 o 025">
+
+<button class="btn btn-primary" (click)="buscarReserva()">
+  🔍 Buscar
+</button>
+  </div>
+
+  <!-- 🔥 RESULTADO -->
+  <div *ngIf="reserva" class="card p-3 shadow">
+
+    <h4>Reserva encontrada</h4>
+
+    <p><strong>Usuario:</strong> {{ reserva.nombreUsuario }}</p>
+    <p><strong>Escenario:</strong> {{ reserva.nombreEscenario }}</p>
+    <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+    <p><strong>Hora:</strong> {{ reserva.horaInicio }} - {{ reserva.horaFin }}</p>
+    <p><strong>Estado:</strong> {{ reserva.estado }}</p>
+
+    <!-- 🔥 SOLO BOTÓN -->
+    <button *ngIf="reserva.estado === 'Pendiente'"
+            class="btn btn-success mt-2"
+            (click)="registrarPago()">
+      💰 Registrar Pago
+    </button>
+
+  </div>
+
+   <!-- 📊 STATS -->
+  <div class="card p-3">
+
+    <h5>Resumen del día</h5>
+
+    <p>Total reservas: {{stats.total}}</p>
+    <p>Pagadas: {{stats.pagadas}}</p>
+    <p>Total dinero: {{stats.totalDinero}}</p>
+    <p>Escenario favorito: {{stats.favorito}}</p>
+
+  </div>
+
+</div>

@@ -1,0 +1,52 @@
+<div class="container mt-5">
+
+  <h2 class="text-primary mb-4">Lista de Usuarios</h2>
+
+  <p><strong>Total usuarios:</strong> {{ usuarios.length }}</p>
+
+  <!-- 🔥 SOLO ADMIN -->
+  <button *ngIf="esAdmin()" class="btn btn-primary mb-3" routerLink="/usuarios/create">
+    Nuevo Usuario
+  </button>
+
+  <table class="table table-hover table-bordered shadow">
+
+    <thead class="table-dark text-center">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Tipo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody class="text-center">
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.idUsuario }}</td>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.correo }}</td>
+        <td>{{ u.telefono }}</td>
+        <td>{{ getTipoUsuario(u.tipoUsuarioId) }}</td>
+
+        <td>
+          <!-- 🔥 SOLO ADMIN -->
+          <button *ngIf="esAdmin()"
+                  class="btn btn-warning btn-sm me-2"
+                  [routerLink]="['/usuarios/edit', u.idUsuario]">
+            ✏️
+          </button>
+
+          <button *ngIf="esAdmin()"
+                  class="btn btn-danger btn-sm"
+                  (click)="eliminarUsuario(u.idUsuario)">
+            🗑️
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

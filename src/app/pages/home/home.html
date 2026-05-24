@@ -1,0 +1,149 @@
+<div class="container py-3" style="background:#F9FAFB; max-width:1200px;">
+
+  <!-- 👋 BIENVENIDA -->
+  <div class="card p-3 mb-4 shadow-sm">
+    <h5>👤 ¡Bienvenido, {{ usuario?.nombre }}! 🎉</h5>
+    <p class="mb-0 text-muted">Reserva tu escenario favorito en pocos pasos.</p>
+  </div>
+
+  <!-- 🔥 CONTENEDOR PRINCIPAL -->
+  <div class="row g-4">
+
+    <!-- 🟢 IZQUIERDA (ESCENARIOS) -->
+    <div class="col-12 col-lg-7">
+
+      <h6 class="fw-bold mb-3">ESCENARIOS DISPONIBLES HOY</h6>
+
+      <div *ngFor="let e of escenarios" class="card p-3 mb-3 shadow-sm rounded-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <h6 class="fw-bold m-0">{{ e.nombre }}</h6>
+
+          <button class="btn btn-primary btn-sm"
+                  (click)="reservar(e.idEscenario)">
+            Reservar
+          </button>
+        </div>
+
+        <p class="mb-1 mt-2">
+          {{ e.tipo }} · ${{ e.precioHora }}/hora
+        </p>
+
+        <span class="badge bg-success">
+          Hoy disponible
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- 🔵 DERECHA -->
+    <div class="col-12 col-lg-5">
+
+      <!-- 📅 PRÓXIMA RESERVA -->
+      <div class="card p-3 mb-4 shadow-sm">
+
+        <h6 class="fw-bold">MI PRÓXIMA RESERVA</h6>
+
+        <div *ngIf="proximaReserva; else sinReserva">
+
+          <p class="fw-bold mb-1">
+            Escenario: {{ getNombreEscenario(proximaReserva.idEscenario) }}
+          </p>
+
+          <p class="mb-1">
+            {{ proximaReserva.fecha }}<br>
+            {{ proximaReserva.horaInicio }} - {{ proximaReserva.horaFin }}
+          </p>
+
+          <p class="text-warning fw-bold">
+            {{ proximaReserva.estado }}
+          </p>
+
+          <div class="d-flex flex-column gap-2 mt-2">
+
+            <button class="btn btn-outline-primary w-100"
+        [routerLink]="['/reserva-exito', proximaReserva.idReserva]">
+  Ver detalle
+</button>
+
+            <button class="btn btn-success w-100"
+                    (click)="pagar(proximaReserva.idReserva)">
+              Pagar
+            </button>
+
+            <button class="btn btn-outline-danger w-100"
+                    (click)="cancelar(proximaReserva)">
+              Cancelar
+            </button>
+
+          </div>
+
+        </div>
+
+        <ng-template #sinReserva>
+          <p>No tienes reservas activas</p>
+          <button class="btn btn-primary w-100"
+                  [routerLink]="['/reservas/create']">
+            Explorar escenarios
+          </button>
+        </ng-template>
+
+      </div>
+
+      <!-- ⚠️ AVISO -->
+      <div class="p-3 mb-4 rounded"
+           style="background:#FEF3C7; color:#B45309">
+        🔔 Recuerda: El pago se realiza después de culminada tu reserva.
+      </div>
+
+      <!-- 📊 ACTIVIDAD -->
+      <div class="card p-3 shadow-sm">
+
+        <h6 class="fw-bold">ACTIVIDAD RECIENTE</h6>
+
+        <table class="table mt-2">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let r of ultimasReservas">
+              <td>{{ r.idReserva }}</td>
+              <td>{{ r.fecha }}</td>
+              <td>
+                <span [ngClass]="{
+                  'text-success': r.estado === 'Pagada',
+                  'text-warning': r.estado === 'Pendiente',
+                  'text-danger': r.estado === 'Cancelada'
+                }">
+                  {{ r.estado }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="btn btn-outline-primary w-100"
+                [routerLink]="['/reservas']">
+          Ver todo →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ➕ BOTÓN FLOTANTE -->
+  <button class="btn btn-primary rounded-circle shadow"
+          style="position:fixed; bottom:20px; right:20px; width:60px; height:60px;"
+          [routerLink]="['/reservas/create']">
+    +
+  </button>
+
+</div>

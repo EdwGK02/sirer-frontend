@@ -1,0 +1,130 @@
+.escenarios-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.titulo {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #0F172A;
+}
+
+/* GRID */
+.grid-escenarios {
+  display: grid;
+  gap: 20px;
+}
+
+/* TARJETA */
+.tarjeta-escenario {
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+.tarjeta-escenario:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.header-escenario {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-escenario.futbol {
+  background: #2563EB;
+}
+
+.header-escenario.basket {
+  background: #DC2626;
+}
+
+.header-escenario.voley {
+  background: #F59E0B;
+}
+
+.icono {
+  font-size: 40px;
+  color: white;
+}
+
+/* CONTENIDO */
+.contenido {
+  padding: 18px;
+}
+
+.contenido h5 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1E293B;
+}
+
+.contenido p {
+  font-size: 14px;
+  color: #475569;
+  margin: 4px 0;
+}
+
+/* FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* BADGE */
+.badge-disponible {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-disponible.ok {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.badge-disponible.bad {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* BOTON */
+.footer button {
+  border: none;
+  background: none;
+  color: #2563EB;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.footer button:hover {
+  color: #1D4ED8;
+}
+
+/* USER */
+.usuario-box {
+  background: #F1F5F9;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+/* POLITICAS */
+.politicas {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 12px;
+}

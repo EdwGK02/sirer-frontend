@@ -1,0 +1,63 @@
+<div class="container mt-5">
+
+  <h2 class="text-warning mb-4 text-center">Editar Usuario</h2>
+
+  <div class="card shadow-lg p-4">
+
+    <form #form="ngForm">
+
+      <input class="form-control mb-3"
+             [(ngModel)]="usuario.nombre"
+             name="nombre"
+             required
+             placeholder="Nombre">
+
+      <input class="form-control mb-3"
+             [(ngModel)]="usuario.documento"
+             name="documento"
+             required
+             placeholder="Documento">
+
+      <input class="form-control mb-3"
+             [(ngModel)]="usuario.telefono"
+             name="telefono"
+             required
+             placeholder="Teléfono">
+
+      <input class="form-control mb-3"
+             [(ngModel)]="usuario.correo"
+             name="correo"
+             required
+             email
+             placeholder="Correo">
+
+      <input class="form-control mb-3"
+             type="password"
+             [(ngModel)]="usuario.contrasena"
+             name="contrasena"
+             required
+             placeholder="Contraseña">
+
+      <select class="form-select mb-3"
+              [(ngModel)]="usuario.tipoUsuarioId"
+              name="tipoUsuarioId"
+              required>
+
+        <option [ngValue]="1">Administrador</option>
+        <option [ngValue]="2">Operario</option>
+        <option [ngValue]="3">Cliente</option>
+
+      </select>
+
+      <button class="btn btn-warning w-100"
+              (click)="actualizarUsuario()"
+              [disabled]="form.invalid"
+              type="button">
+        Actualizar Usuario
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

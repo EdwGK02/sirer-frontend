@@ -1,0 +1,64 @@
+<div class="container mt-5">
+
+  <h2 class="text-primary mb-4 text-center">Crear Usuario</h2>
+
+  <div class="card shadow-lg p-4">
+
+    <form #form="ngForm">
+
+      <input class="form-control mb-3"
+             placeholder="Nombre"
+             [(ngModel)]="nuevoUsuario.nombre"
+             name="nombre"
+             required>
+
+      <input class="form-control mb-3"
+             placeholder="Documento"
+             [(ngModel)]="nuevoUsuario.documento"
+             name="documento"
+             required>
+
+      <input class="form-control mb-3"
+             placeholder="Teléfono"
+             [(ngModel)]="nuevoUsuario.telefono"
+             name="telefono"
+             required>
+
+      <input class="form-control mb-3"
+             placeholder="Correo"
+             [(ngModel)]="nuevoUsuario.correo"
+             name="correo"
+             required
+             email>
+
+      <input class="form-control mb-3"
+             type="password"
+             placeholder="Contraseña"
+             [(ngModel)]="nuevoUsuario.contrasena"
+             name="contrasena"
+             required>
+
+      <select class="form-select mb-3"
+              [(ngModel)]="nuevoUsuario.tipoUsuarioId"
+              name="tipoUsuarioId"
+              required>
+
+        <option [ngValue]="0" disabled>Seleccione tipo</option>
+        <option [ngValue]="1">Administrador</option>
+        <option [ngValue]="2">Operario</option>
+        <option [ngValue]="3">Cliente</option>
+
+      </select>
+
+      <button class="btn btn-success w-100"
+              (click)="crearUsuario()"
+              [disabled]="form.invalid"
+              type="button">
+        Crear Usuario
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

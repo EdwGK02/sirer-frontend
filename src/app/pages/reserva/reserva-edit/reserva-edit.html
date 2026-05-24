@@ -1,0 +1,53 @@
+<div class="container mt-5">
+
+  <h2 class="text-warning mb-4 text-center">Editar Reserva</h2>
+
+  <div class="card shadow-lg p-4">
+
+    <form #form="ngForm">
+
+      <!-- FECHA -->
+      <input [(ngModel)]="reserva.fecha"
+             name="fecha"
+             required
+             class="form-control mb-3"
+             placeholder="Fecha">
+
+      <!-- USUARIO -->
+      <select [(ngModel)]="reserva.idUsuario"
+              name="idUsuario"
+              required
+              class="form-select mb-3">
+
+        <option [ngValue]="0" disabled>Seleccione Usuario</option>
+        <option *ngFor="let u of usuarios" [ngValue]="u.idUsuario">
+          {{ u.nombre }}
+        </option>
+
+      </select>
+
+      <!-- ESCENARIO -->
+      <select [(ngModel)]="reserva.idEscenario"
+              name="idEscenario"
+              required
+              class="form-select mb-3">
+
+        <option [ngValue]="0" disabled>Seleccione Escenario</option>
+        <option *ngFor="let e of escenarios" [ngValue]="e.idEscenario">
+          {{ e.nombre }}
+        </option>
+
+      </select>
+
+      <!-- BOTÓN -->
+      <button (click)="actualizar()"
+              class="btn btn-warning w-100"
+              [disabled]="form.invalid">
+        Actualizar
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

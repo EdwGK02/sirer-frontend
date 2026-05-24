@@ -1,0 +1,73 @@
+<div class="row">
+  <div class="col-md-4" *ngFor="let e of escenarios">
+
+    <div class="tarjeta-escenario">
+
+      <!-- HEADER -->
+      <div class="header-escenario"
+           [ngClass]="{
+             'futbol': e.nombre.includes('Futbol'),
+             'basket': e.nombre.includes('Baloncesto'),
+             'voley': e.nombre.includes('Voleibol')
+           }">
+
+        <div class="icono">
+          {{
+            e.nombre.includes('Futbol') ? '⚽' :
+            e.nombre.includes('Baloncesto') ? '🏀' : '🏐'
+          }}
+        </div>
+
+      </div>
+
+      <!-- CONTENIDO -->
+      <div class="contenido">
+
+        <h5>{{ e.nombre }}</h5>
+
+        <p>• Capacidad:
+          {{
+            e.nombre.includes('Futbol') ? 10 :
+            e.nombre.includes('Baloncesto') ? 10 : 12
+          }} jugadores
+        </p>
+
+        <p>• Tarifa:
+          {{
+            e.nombre.includes('Baloncesto') ? '$40.000' :
+            e.nombre.includes('Voleibol') ? '$40.000' :
+            '$40.000'
+          }} / hora
+        </p>
+
+        <p>• Horario: 6:00 – 22:00</p>
+
+        <p>• Superficie:
+          {{
+            e.nombre.includes('Futbol') ? 'Sintética' :
+            e.nombre.includes('Baloncesto') ? 'Asfalto' : 'Arena'
+          }}
+        </p>
+
+        <div class="footer">
+
+          <span class="badge-disponible"
+                [ngClass]="{
+                  'ok': getReservasCount(e.idEscenario) < 10,
+                  'bad': getReservasCount(e.idEscenario) >= 10
+                }">
+            {{ getReservasCount(e.idEscenario) >= 10 ? 'POCO DISPONIBLE' : 'DISPONIBLE HOY' }}
+          </span>
+
+          <button (click)="verHorarios(e.idEscenario)">
+            Ver horarios →
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

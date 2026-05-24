@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+
+      <div class="card shadow-lg p-4">
+
+        <h3 class="text-center mb-4">Iniciar Sesión</h3>
+
+        <form #form="ngForm">
+
+          <input class="form-control mb-3"
+                 placeholder="Correo"
+                 [(ngModel)]="correo"
+                 name="correo"
+                 required
+                 email>
+
+          <input class="form-control mb-3"
+                 type="password"
+                 placeholder="Contraseña"
+                 [(ngModel)]="contrasena"
+                 name="contrasena"
+                 required>
+
+          <!-- 🔥 MENSAJE ERROR -->
+          <div *ngIf="error" class="alert alert-danger py-2">
+            {{ error }}
+          </div>
+
+          <button class="btn btn-primary w-100 mb-2"
+                  (click)="login()"
+                  [disabled]="form.invalid"
+                  type="button">
+            Ingresar
+          </button>
+
+          <button class="btn btn-outline-secondary w-100"
+                  (click)="irRegistro()"
+                  type="button">
+            Registrarme
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>

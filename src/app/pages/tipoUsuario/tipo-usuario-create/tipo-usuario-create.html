@@ -1,0 +1,25 @@
+<div class="container mt-5">
+
+  <h2 class="text-success mb-4 text-center">Crear Tipo Usuario</h2>
+
+  <div class="card shadow-lg p-4">
+
+    <form #form="ngForm">
+
+      <input class="form-control mb-3"
+             placeholder="Nombre"
+             [(ngModel)]="nuevo.nombre"
+             name="nombre"
+             required>
+
+      <button class="btn btn-success w-100"
+              (click)="crear()"
+              [disabled]="form.invalid">
+        Crear
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,54 @@
+<div class="container py-4" style="max-width:800px">
+
+  <!-- MENSAJE -->
+  <div class="p-4 mb-4 text-center"
+       style="background:#ECFDF5; border-left:4px solid #10B981; border-radius:12px">
+
+    <h3 style="color:#065F46">
+      ✅ ¡PAGO EXITOSO!
+    </h3>
+
+    <p style="color:#047857">
+      Presenta el codigo al Administrador para realizar el pago en las Instalaciones.
+    </p>
+
+  </div>
+
+  <!-- COMPROBANTE -->
+  <div class="card p-4 mb-4 shadow-sm">
+
+    <h5>Comprobante de pago</h5>
+
+    <p><strong>Código:</strong> {{ reserva?.codigoReserva }}</p>
+    <p><strong>Escenario:</strong> {{ getNombreEscenario(reserva?.idEscenario) }}</p>
+    <p><strong>Fecha:</strong> {{ reserva?.fecha }}</p>
+    <p><strong>Hora:</strong> {{ reserva?.horaInicio }} - {{ reserva?.horaFin }}</p>
+
+    <span style="background:#DCFCE7; color:#166534; padding:6px 12px; border-radius:20px">
+      LISTO PARA PAGAR ✅
+    </span>
+
+  </div>
+
+  <!-- CÓDIGO GRANDE -->
+  <div class="text-center p-4 mb-4"
+       style="background:#EFF6FF; border-radius:12px; font-size:24px; font-weight:bold">
+
+    {{ reserva?.codigoReserva }}
+
+  </div>
+
+  <!-- BOTONES -->
+  <div class="d-flex gap-2">
+
+    <a routerLink="/reservas" class="btn btn-primary">
+      Ver reservas
+    </a>
+
+    <a routerLink="/home" class="btn btn-light">
+      Inicio
+    </a>
+
+  </div>
+
+</div>

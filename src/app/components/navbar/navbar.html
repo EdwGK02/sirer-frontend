@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand">ECISportCenter</a>
+
+    <!-- 🔥 BOTÓN HAMBURGUESA (CLAVE) -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 🔥 CONTENIDO -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+
+      <ul class="navbar-nav me-auto">
+
+        <!-- CLIENTE -->
+        <li class="nav-item" *ngIf="esCliente()">
+          <a class="nav-link" routerLink="/home">Inicio</a>
+        </li>
+
+        <li class="nav-item" *ngIf="esCliente()">
+          <a class="nav-link" routerLink="/reservas">Mis Reservas</a>
+        </li>
+
+        <!-- TODOS -->
+        <li class="nav-item" *ngIf="esCliente() || esAdmin() || esOperario()">
+          <a class="nav-link" routerLink="/escenarios">Escenarios</a>
+        </li>
+
+        <!-- PERFIL -->
+        <li class="nav-item" *ngIf="esCliente()">
+          <a class="nav-link" routerLink="/perfil">Mi Perfil</a>
+        </li>
+
+        <!-- ADMIN -->
+         <li class="nav-item" *ngIf="esAdmin() || esOperario()">
+          <a class="nav-link" routerLink="/agenda">Agenda</a>
+        </li>
+
+        <li class="nav-item" *ngIf="esAdmin()">
+          <a class="nav-link" routerLink="/usuarios">Usuarios</a>
+        </li>
+
+        <li class="nav-item" *ngIf="esAdmin() || esOperario()">
+          <a class="nav-link" routerLink="/pagos">Pagos</a>
+        </li>
+
+      </ul>
+
+      <span class="text-white me-3">
+        {{ usuario?.nombre }}
+      </span>
+
+      <button class="btn btn-danger" (click)="logout()">
+        Cerrar sesión
+      </button>
+
+    </div>
+  </div>
+</nav>

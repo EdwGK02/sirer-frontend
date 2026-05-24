@@ -1,0 +1,13 @@
+<input [(ngModel)]="escenario.nombre" class="form-control mb-2">
+
+<div class="card shadow-lg p-4"></div>
+
+<select [(ngModel)]="escenario.tipoEscenario" class="form-control mb-2">
+  <option [ngValue]="1">Futbol</option>
+  <option [ngValue]="2">Baloncesto</option>
+  <option [ngValue]="3">Voleibol</option>
+</select>
+
+<button (click)="actualizar()" class="btn btn-warning">
+  Actualizar
+</button>

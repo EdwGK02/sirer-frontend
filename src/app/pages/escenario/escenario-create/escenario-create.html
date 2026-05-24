@@ -1,0 +1,11 @@
+<input [(ngModel)]="nuevo.nombre" placeholder="Nombre" class="form-control mb-2">
+
+<div class="card shadow-lg p-4"></div>
+
+<select [(ngModel)]="nuevo.tipoEscenario" class="form-control mb-2">
+  <option [ngValue]="1">Futbol</option>
+  <option [ngValue]="2">Baloncesto</option>
+  <option [ngValue]="3">Voleibol</option>
+</select>
+
+<button (click)="crear()" class="btn btn-success">Crear</button>

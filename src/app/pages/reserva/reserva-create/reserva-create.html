@@ -1,0 +1,67 @@
+<div class="container mt-5">
+  <div class="card p-4 shadow">
+
+    <h3 class="text-center mb-4">Nueva Reserva</h3>
+
+    <!-- ESCENARIOS -->
+    <h5>Escenarios disponibles</h5>
+
+<div class="row">
+
+  <!-- 🔥 SI HAY DISPONIBLES -->
+  <div class="col-md-4 mb-2"
+       *ngFor="let e of escenariosDisponibles">
+
+    <div class="card p-2 text-center"
+         [class.border-success]="reserva.idEscenario === e.idEscenario"
+         (click)="seleccionarEscenario(e.idEscenario)"
+         style="cursor:pointer">
+
+      {{ e.nombre }}
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🔥 MENSAJE SI NO HAY -->
+<div *ngIf="escenariosDisponibles.length === 0 && reserva.fecha && reserva.horaInicio"
+     class="alert alert-warning mt-2">
+  No hay escenarios disponibles en ese horario
+</div>
+    <!-- FECHA -->
+    <h5 class="mt-3">Fecha</h5>
+    <input type="date"
+       class="form-control"
+       [(ngModel)]="reserva.fecha"
+       (change)="onFechaChange()">
+
+    <!-- HORAS -->
+    <h5 class="mt-3">Horario</h5>
+    <div class="row">
+      <div class="col-md-3 mb-2" *ngFor="let h of horas">
+        <button class="btn w-100"
+                [class.btn-primary]="reserva.horaInicio === h.inicio"
+                [class.btn-outline-primary]="reserva.horaInicio !== h.inicio"
+                (click)="seleccionarHora(h)">
+          {{ h.inicio }} - {{ h.fin }}
+        </button>
+      </div>
+    </div>
+    <!-- Metodo de Pago-->
+    <h5 class="mt-3">Método de Pago</h5>
+    <select class="form-control" [(ngModel)]="reserva.metodoPago">
+        <option value="">Seleccione</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Nequi">Nequi/BreB</option>
+        <option value="Transferencia">Transferencia</option>
+    </select>
+
+    <!-- BOTÓN -->
+    <button class="btn btn-success w-100 mt-4" (click)="confirmar()">
+      Confirmar Reserva
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="container">
+
+
+  <!-- USUARIO -->
+  <div class="card user-card">
+    <div>
+      <h2>👤 {{usuario.nombre}} {{usuario.apellidos}}</h2>
+      <p>CC: {{usuario.documento}} - Usuario activo</p>
+    </div>
+    <span class="badge">ACTIVO</span>
+  </div>
+
+  <!-- DATOS PERSONALES -->
+  <form [formGroup]="formDatos" (ngSubmit)="actualizarDatos()" class="card">
+    <h3>DATOS PERSONALES</h3>
+
+    <div class="grid">
+      <div class="label">NOMBRE(S) Y APELLIDO(S)</div><div>{{usuario.nombre}}</div>
+      <div class="label">NÚMERO DOCUMENTO</div><div>{{usuario.documento}}</div>
+
+      <div class="label">TELÉFONO</div>
+      <div><input formControlName="telefono"></div>
+
+      <div class="label">CORREO</div>
+      <div><input formControlName="correo"></div>
+    </div>
+
+    <button class="btn-primary" type="submit">Actualizar datos</button>
+  </form>
+
+  <!-- CAMBIAR CONTRASEÑA -->
+  <form [formGroup]="formPassword" (ngSubmit)="actualizarPassword()" class="card">
+    <h3>CAMBIAR CONTRASEÑA</h3>
+
+    <div class="field">
+  <label>CONTRASEÑA ACTUAL *</label>
+  <div class="input-group">
+    <input [type]="verActual ? 'text' : 'password'" formControlName="passwordActual">
+    <button type="button" (click)="verActual = !verActual">
+      {{ verActual ? '🙈' : '👁️' }}
+    </button>
+  </div>
+</div>
+
+    <div class="field">
+  <label>NUEVA CONTRASEÑA *</label>
+  <div class="input-group">
+    <input [type]="verNueva ? 'text' : 'password'" formControlName="nuevaPassword">
+    <button type="button" (click)="verNueva = !verNueva">
+      {{ verNueva ? '🙈' : '👁️' }}
+    </button>
+  </div>
+</div>
+
+    <div class="field">
+  <label>CONFIRMAR NUEVA CONTRASEÑA *</label>
+  <div class="input-group">
+    <input [type]="verConfirmar ? 'text' : 'password'" formControlName="confirmarPassword">
+    <button type="button" (click)="verConfirmar = !verConfirmar">
+      {{ verConfirmar ? '🙈' : '👁️' }}
+    </button>
+  </div>
+</div>
+
+    <button type="submit" class="btn-primary">Actualizar contraseña</button>
+  </form>
+
+  <!-- ACTIVIDAD -->
+  <div class="card">
+    <h3>MI ACTIVIDAD</h3>
+
+    <div class="stats">
+      <div class="stat">
+        <h2>{{actividad.totalReservas}}</h2>
+        <p>Reservas totales</p>
+      </div>
+
+      <div class="stat">
+        <h2>{{actividad.reservasPagadas}}</h2>
+        <p>Reservas pagadas</p>
+      </div>
+    </div>
+
+    <div class="stat total">
+      <h2>{{actividad.totalGastado | currency:'COP'}}</h2>
+      <p>Total gastado</p>
+    </div>
+
+    <div class="favorite">
+      Favorito: {{actividad.deporteFavorito}}
+    </div>
+  </div>
+
+</div>

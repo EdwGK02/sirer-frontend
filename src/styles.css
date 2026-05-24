@@ -1,0 +1,44 @@
+body {
+  background-color: #f5f6fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🔥 CARD GLOBAL */
+.card-pro {
+  border-radius: 14px;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.card-pro:hover {
+  transform: translateY(-3px);
+}
+
+/* 🔥 TITULOS */
+.title-pro {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* 🔥 BOTONES */
+.btn-pro {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* 🔥 ESTADOS */
+.estado-pendiente {
+  color: #f39c12;
+  font-weight: 600;
+}
+
+.estado-pagado {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+/* 🔥 NAVBAR */
+.navbar {
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
