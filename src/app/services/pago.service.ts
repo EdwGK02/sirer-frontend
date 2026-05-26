@@ -8,7 +8,7 @@ import { Pago } from '../models/Pago';
 })
 export class PagoService {
 
-  private apiUrl = 'http://ecisportcenter.somee.com/api/Pagos';
+  private apiUrl = 'https://ecisportcenter-backend.onrender.com/api/Pagos';
 
   constructor(private http: HttpClient) {}
 

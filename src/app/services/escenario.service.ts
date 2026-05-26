@@ -8,7 +8,7 @@ import { Escenario } from '../models/Escenario';
 })
 export class EscenarioService {
 
-  private apiUrl = 'http://ecisportcenter.somee.com/api/Escenarios'; // 🔥 AJUSTA PUERTO
+  private apiUrl = 'https://ecisportcenter-backend.onrender.com/api/Escenarios'; // 🔥 AJUSTA PUERTO
 
   constructor(private http: HttpClient) {}
 

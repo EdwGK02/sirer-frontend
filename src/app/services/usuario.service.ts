@@ -8,7 +8,7 @@ import { Usuario } from '../models/usuario';
 })
 export class UsuarioService {
 
-  private apiUrl = 'http://ecisportcenter.somee.com/api/Usuarios';
+  private apiUrl = 'https://ecisportcenter-backend.onrender.com/api/Usuarios';
 
   constructor(private http: HttpClient) {}
 

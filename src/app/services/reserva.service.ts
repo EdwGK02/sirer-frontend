@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class ReservaService {
 
-  private apiUrl = 'http://ecisportcenter.somee.com/api/Reservas'; // ✅ TODO MISMO PUERTO
+  private apiUrl = 'https://ecisportcenter-backend.onrender.com/api/Reservas'; // ✅ TODO MISMO PUERTO
 
   constructor(private http: HttpClient) {}
 
